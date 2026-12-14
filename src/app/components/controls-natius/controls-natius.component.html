@@ -1,0 +1,13 @@
+<h2>Controls natius i personalitzats</h2>
+<div class="comparacio">
+  <section>
+    <h3>Natius</h3>
+    <video src="classe.mp4" controls preload="metadata"></video>
+  </section>
+  <section>
+    <h3>Personalitzats</h3>
+    <video #videoPlayer src="classe.mp4" preload="metadata"></video>
+    <button (click)="videoPlayer.play()">Reproduir</button>
+    <button (click)="videoPlayer.pause()">Pausa</button>
+  </section>
+</div>

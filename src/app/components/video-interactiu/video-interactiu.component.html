@@ -1,0 +1,28 @@
+<h2>Vídeo interactiu i capítols</h2>
+<video
+  #videoPlayer
+  src="classe.mp4"
+  (timeupdate)="actualitzarTemps(videoPlayer)"
+></video>
+<p>Temps actual: {{ videoPlayer.currentTime.toFixed(1) }} s</p>
+@if (preguntaVisible()) {
+  <app-pregunta
+    [pregunta]="'Quina fruita té forma de campana?'"
+    (respostaSeleccionada)="respondre(videoPlayer, $event)"
+  ></app-pregunta>
+}
+
+<p>{{ darreraResposta() }}</p>
+<button [disabled]="preguntaVisible()" (click)="videoPlayer.play()">
+  Reproduir
+</button>
+<button (click)="videoPlayer.pause()">Pausa</button>
+<button (click)="reiniciar(videoPlayer)">Reiniciar</button>
+<button [disabled]="preguntaVisible()" (click)="anarA(videoPlayer, 0)">
+  Inici
+</button>
+<button [disabled]="preguntaVisible()" (click)="anarA(videoPlayer, 45)">
+  Capítol 0:45
+</button>
+<p>La pregunta apareix a partir del segon 15, una vegada per reproducció.</p>
+<p>{{ darreraResposta() }}</p>

@@ -1,0 +1,19 @@
+<header><p>RA4 · Disseny d’Interfícies Web · DAW2</p><h1>Interactivitat multimèdia amb Angular</h1></header>
+<nav aria-label="Exemples de les diapositives">
+    @for (item of exemples; track item.id) {
+        <button [class.actiu]="exemple() === item.id" (click)="exemple.set(item.id)">{{ item.titol }}</button>
+    }
+</nav>
+<main>
+    @switch (exemple()) {
+        @case (2) { <app-controls-natius /> }
+        @case (3) { <app-control-basic /> }
+        @case (4) { <app-propietats /> }
+        @case (5) { <app-esdeveniments /> }
+        @case (6) { <app-reproductor /> }
+        @case (7) { <app-sincronitzacio /> }
+        @case (8) { <app-video-interactiu /> }
+        @case (9) { <app-reproductor-audio /> }
+        @case (10) { <app-verificacio /> }
+    }
+</main>

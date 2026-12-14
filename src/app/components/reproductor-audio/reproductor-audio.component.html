@@ -1,0 +1,27 @@
+<h2>Reproductor d’àudio i llistes</h2>
+<audio
+  #reproductor
+  [src]="pistaActual()"
+  controls
+  (ended)="seguent(reproductor)"
+  (canplay)="reproduirPendent(reproductor)"
+></audio>
+<p>Pista activa: {{ pistaActual() }}</p>
+<button (click)="anterior(reproductor)">Anterior</button>
+<button (click)="seguent(reproductor)">Següent</button>
+<ul>
+  @for (pista of pistes; track pista) {
+    <li>
+      <button (click)="seleccionar(reproductor, $index)">
+        {{ pista }}
+
+        @if ($index === indexPista()) {
+          · Activa
+        }
+
+      </button>
+    </li>
+  }
+</ul>
+
+<p>{{ avis() }}</p>

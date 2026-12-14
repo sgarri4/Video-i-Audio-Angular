@@ -1,0 +1,9 @@
+<h2>Esdeveniments multimèdia</h2>
+<video #videoPlayer src="classe.mp4" controls
+    (loadedmetadata)="registrar('loadedmetadata')"
+    (play)="registrar('play')" (pause)="registrar('pause')"
+    (ended)="registrar('ended')" (volumechange)="registrar('volumechange')"
+    (error)="registrar('error')" (timeupdate)="actualitzarTemps(videoPlayer)"></video>
+<p>Temps actual: {{ tempsActual().toFixed(1) }} s</p>
+<p>Últims esdeveniments (timeupdate es mostra al comptador):</p>
+<ul>@for (event of registre(); track $index) { <li>{{ event }}</li> }</ul>

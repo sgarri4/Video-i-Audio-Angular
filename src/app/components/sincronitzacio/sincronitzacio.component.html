@@ -1,0 +1,7 @@
+<h2>Sincronització de continguts</h2>
+<video #videoPlayer src="classe.mp4" controls (timeupdate)="actualitzarTemps(videoPlayer)"></video>
+<p>Temps: {{ tempsActual().toFixed(1) }} s</p>
+<p class="nota">{{ missatge() || 'Fora de l’interval' }}</p>
+<button (click)="videoPlayer.currentTime = 10">0:10</button>
+<button (click)="videoPlayer.currentTime = 25">0:25</button>
+<button (click)="videoPlayer.currentTime = 30">0:30</button>

@@ -1,0 +1,9 @@
+<h2>Propietats multimèdia</h2>
+<video #videoPlayer src="classe.mp4" controls (loadedmetadata)="consultar(videoPlayer)"></video>
+<button (click)="videoPlayer.currentTime = 30">Salta a 30 s</button>
+<button (click)="videoPlayer.volume = 0.5">Volum 50 %</button>
+<button (click)="videoPlayer.muted = !videoPlayer.muted">Silenci / so</button>
+<button (click)="videoPlayer.playbackRate = 2">2×</button>
+<button (click)="videoPlayer.playbackRate = 1">1×</button>
+<button (click)="consultar(videoPlayer)">Consulta propietats</button>
+<p class="nota">{{ estat() }}</p>

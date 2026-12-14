@@ -1,0 +1,16 @@
+<h2>Verificació i errors</h2>
+<video
+  #videoPlayer
+  [src]="ruta()"
+  controls
+  (error)="gestionarError()"
+  (loadedmetadata)="avis.set('Fitxer carregat correctament')"
+></video>
+<button (click)="ruta.set('fitxer-inexistent.mp4'); avis.set('Carregant...')">
+  Provoca un error
+</button>
+<button (click)="ruta.set('classe.mp4'); avis.set('Carregant...')">
+  Recupera el vídeo
+</button>
+<p role="status" class="nota">{{ avis() }}</p>
+
